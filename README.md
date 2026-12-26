@@ -1,30 +1,32 @@
-# RM Fintech
+# RM Fintech website
 
-React + Vite website with GSAP ScrollTrigger, Lenis smooth scrolling and responsive CSS.
-
-## Requirements
-- Node.js 22 LTS (or newer supported LTS release)
-- npm (included with Node.js)
+React + Vite site in English (`/`) and Arabic (`/ar/`), with a privacy policy in both. The build writes finished HTML for every page, and the contact form is sent by a small Cloudflare Pages Function.
 
 ## Run locally
-1. Extract the ZIP.
-2. Open the extracted RM-Fintech folder in VS Code or a terminal.
-3. Run:
-   npm ci
-   npm run dev
-4. Open the local URL printed in the terminal (normally http://localhost:5173).
+Needs Node.js 22 or newer.
 
-## Production build
-Run npm run build. Deploy the generated dist/ directory on any static web host.
-To preview the production build locally: npx vite preview
+    npm ci
+    npm run dev      # design work; the contact form shows its error message here
+    npm test         # contact form tests
+    npm run build    # writes dist/
 
-## Project structure
-- src/main.jsx: React components, content, and interactions
-- src/styles.css: responsive styling and animation effects
-- public/rm-official.png: company logo
-- package.json and package-lock.json: dependencies
-- index.html: HTML entry point
+To try the site with the form function: `npm run build`, then `npx wrangler pages dev dist`.
 
-No API key or database is required. Consultation and demo forms open an email draft to the company sales address; they do not send directly to a backend. Google Fonts are loaded from the web with system-font fallbacks.
+## Publish on Cloudflare Pages
+1. Connect this repository. Build command `npm run build`, output directory `dist`.
+2. Create a Resend account, verify the company domain there and create an API key.
+3. In the Pages project, under Settings > Variables and Secrets, add:
+   - `RESEND_API_KEY`: the key, stored as a secret. Never put it in this repository.
+   - `CONTACT_FROM`: for example `RM Fintech website <website@rmfintech.com>`, on the verified domain
+   - `CONTACT_TO`: optional; defaults to Sales@RmFintech.com
+4. Deploy again, send a test enquiry and check that it arrives.
 
-The archive excludes node_modules and ChatGPT-specific deployment metadata.
+Until step 3 is done, the form tells visitors it could not send and offers email and WhatsApp instead.
+
+## Where things are
+- `src/company.js`: domain, phone numbers, WhatsApp, trade licence number
+- `src/content.js`: all text, English and Arabic
+- `src/App.jsx`, `src/styles.css`: layout and design
+- `functions/api/contact.js`: sends the contact form
+- `scripts/prerender.mjs`: writes the HTML pages, sitemap and search details
+- `public/`: logo, icons and the image shown when the link is shared
