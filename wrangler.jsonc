@@ -1,0 +1,13 @@
+{
+  // Settings for `npx wrangler deploy`. Without this file Cloudflare guesses the setup and breaks the build.
+  "name": "rm-fintech",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+  "keep_vars": true, // keep the variables set in the Cloudflare dashboard
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}

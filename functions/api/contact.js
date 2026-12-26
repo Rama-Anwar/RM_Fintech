@@ -1,6 +1,6 @@
-// Cloudflare Pages Function: POST /api/contact
+// POST /api/contact
 // Emails website enquiries to the sales inbox through Resend.
-// Settings needed in Cloudflare Pages (Settings > Variables and Secrets):
+// Settings needed in Cloudflare (Settings > Variables and Secrets):
 //   RESEND_API_KEY  secret
 //   CONTACT_FROM    e.g. RM Fintech website <website@rmfintech.com> (domain verified in Resend)
 //   CONTACT_TO      optional, defaults to Sales@RmFintech.com
